@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YaosamoTask</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <a class="brand" href="/">Y</a>
+        <div class="titleline">
+          <h1>YaosamoTask</h1>
+          <p>simple task list</p>
+        </div>
+        <div class="meta" id="task-stats">0 items</div>
+      </header>
+
+      <section class="composer" aria-label="Create task">
+        <form id="task-form" class="task-form">
+          <input id="task-input" name="title" type="text" maxlength="140" placeholder="Add a task" autocomplete="off" required />
+          <button type="submit">add</button>
+        </form>
+      </section>
+
+      <nav class="filters" aria-label="Task filters">
+        <button class="filter is-active" type="button" data-filter="all">all</button>
+        <button class="filter" type="button" data-filter="open">open</button>
+        <button class="filter" type="button" data-filter="done">done</button>
+      </nav>
+
+      <section class="list-wrap">
+        <ol id="task-list" class="task-list"></ol>
+        <p id="empty-state" class="empty-state">No tasks yet.</p>
+      </section>
+    </main>
+
+    <template id="task-item-template">
+      <li class="task-item">
+        <label class="task-main">
+          <input class="task-toggle" type="checkbox" />
+          <span class="task-index"></span>
+          <span class="task-title"></span>
+        </label>
+        <button class="task-delete" type="button" aria-label="Delete task">x</button>
+      </li>
+    </template>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
