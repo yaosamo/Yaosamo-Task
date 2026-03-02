@@ -1,4 +1,41 @@
 const STORAGE_KEY = 'yaosamo-task-items';
+const SEED_TITLES = [
+  'Games: Economic game with printing machine mechanic',
+  'Games: "Only a billion?!" where buying too many cars kills you',
+  'Games: Buy a solar system, build rockets, discover the universe, final button',
+  'Games: Resource toggle game with metal, gold, tree, crops one at a time',
+  'Games: Tree cutting game with tracked cuts and multi-hit trees',
+  'Games: Mushroom hunting game in a forest setting',
+  'Games: Microchip-focused game',
+  'Games: Puzzle and tiny web games in Godot',
+  'Games: RPG "Root Access" with Russian hacker vibe',
+  'Games: Pushup habit tracker game',
+  'Games: Deployment gatekeeper agent controlling what Codex deploys',
+  'Apps/Tools: Gong app with 3D gong and strike position sensitivity',
+  'Apps/Tools: Timezone app for time.yaosamo.com and Mac app',
+  'Apps/Tools: IP detection website',
+  'Apps/Tools: "What is my IP" site',
+  'Apps/Tools: QR code generator',
+  'Apps/Tools: Whitepaper writing tool with PDF/MD export, drawing, multi-cursor',
+  'Apps/Tools: Image effect editor',
+  'Apps/Tools: Family email SaaS with family domain and 1-click setup',
+  'Apps/Tools: Continuous noise app for baby white noise on web and Android',
+  'Apps/Tools: Creative interactive course for kids with world/lab/experiments',
+  'Apps/Tools: Historical UI experiment',
+  'Apps/Tools: Democratized design project',
+  'Apps/Tools: Skill to digital agent service',
+  'Apps/Tools: Library of designer agents: Clean, Rich, Graphic, B2B',
+  'Hardware/Watch: Apple Watch Ultimate Frisbee metrics',
+  'Hardware/Watch: Detect forehand and backhand',
+  'Hardware/Watch: Track throw speed',
+  'Hardware/Watch: Custom workout',
+  'Hardware/Watch: Sensor data logging JSON',
+  'Business/Growth: Frysbeterian Etsy sales growth',
+  'Business/Growth: Research small commercially successful apps under $10k/mo',
+  'Business/Growth: Research modern credentialing and compliance companies',
+  'Business/Growth: Turn skill into agent framework',
+  'Business/Growth: Agent communicating with Codex continuously'
+];
 
 const taskForm = document.getElementById('task-form');
 const taskInput = document.getElementById('task-input');
@@ -15,10 +52,21 @@ let tasks = loadTasks();
 function loadTasks() {
   try {
     const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    return Array.isArray(parsed) ? parsed : [];
+    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    return seedTasks();
   } catch {
-    return [];
+    return seedTasks();
   }
+}
+
+function seedTasks() {
+  const now = Date.now();
+  return SEED_TITLES.map((title, index) => ({
+    id: String(now + index),
+    title,
+    done: false,
+    createdAt: new Date(now + index).toISOString()
+  }));
 }
 
 function persistTasks() {
