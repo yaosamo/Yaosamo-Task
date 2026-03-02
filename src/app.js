@@ -7,6 +7,7 @@ const taskStats = document.getElementById('task-stats');
 const emptyState = document.getElementById('empty-state');
 const taskTemplate = document.getElementById('task-item-template');
 const filterButtons = Array.from(document.querySelectorAll('.filter'));
+const clearDoneButton = document.getElementById('clear-done');
 
 let filter = 'all';
 let tasks = loadTasks();
@@ -41,6 +42,7 @@ function render() {
   taskStats.textContent = statsLabel();
   taskList.innerHTML = '';
   emptyState.classList.toggle('is-hidden', visibleTasks.length > 0);
+  clearDoneButton.hidden = !tasks.some((task) => task.done);
 
   visibleTasks.forEach((task, index) => {
     const node = taskTemplate.content.firstElementChild.cloneNode(true);
@@ -90,9 +92,16 @@ taskForm.addEventListener('submit', (event) => {
 
 filterButtons.forEach((button) => {
   button.addEventListener('click', () => {
+    if (!button.dataset.filter) return;
     filter = button.dataset.filter;
     render();
   });
+});
+
+clearDoneButton.addEventListener('click', () => {
+  tasks = tasks.filter((task) => !task.done);
+  persistTasks();
+  render();
 });
 
 render();

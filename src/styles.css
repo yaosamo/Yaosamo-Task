@@ -19,6 +19,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: Verdana, Geneva, sans-serif;
+  font-size: 14px;
 }
 
 body {
@@ -38,7 +39,6 @@ button {
   width: min(900px, 100%);
   margin: 12px auto 0;
   background: var(--panel);
-  border: 1px solid var(--line);
 }
 
 .topbar {
@@ -74,7 +74,7 @@ button {
 .titleline p,
 .meta {
   margin: 0;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.2;
 }
 
@@ -105,7 +105,7 @@ button {
 .task-form input {
   flex: 1;
   min-width: 0;
-  padding: 8px 10px;
+  padding: 7px 8px;
   border: 1px solid var(--line);
   border-radius: 0;
   background: #fff;
@@ -120,46 +120,56 @@ button {
 .task-form button,
 .filter,
 .task-delete {
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: 0;
-  background: #fff;
-  color: var(--text);
+  background: transparent;
+  color: #0000cc;
 }
 
 .task-form button {
-  padding: 8px 12px;
-  text-transform: lowercase;
+  padding: 8px 4px;
+  text-decoration: underline;
 }
 
 .filters {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   border-bottom: 1px solid var(--line);
 }
 
-.filter {
-  padding: 4px 8px;
+.filters__label {
+  color: var(--muted);
   font-size: 12px;
 }
 
+.filter {
+  padding: 0;
+  font-size: 12px;
+  text-decoration: underline;
+}
+
 .filter.is-active {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.filter--danger {
+  margin-left: auto;
 }
 
 .task-list {
   margin: 0;
   padding: 0;
-  list-style: none;
 }
 
 .task-item {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--line);
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 0;
 }
 
 .task-item:last-child {
@@ -168,8 +178,8 @@ button {
 
 .task-main {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  align-items: flex-start;
+  gap: 8px;
   min-width: 0;
   flex: 1;
   cursor: pointer;
@@ -187,7 +197,7 @@ button {
 
 .task-title {
   min-width: 0;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.4;
   word-break: break-word;
 }
@@ -198,17 +208,25 @@ button {
 }
 
 .task-delete {
-  padding: 3px 7px;
+  padding: 0;
+  text-decoration: underline;
 }
 
 .empty-state {
   margin: 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .empty-state.is-hidden {
   display: none;
+}
+
+.footer {
+  padding: 10px 12px 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
 }
 
 @media (max-width: 640px) {
